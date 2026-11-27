@@ -435,8 +435,6 @@ button:disabled { cursor: not-allowed; }
 .uc-art > img { object-position: 50% 16%; filter: saturate(1.12) contrast(1.05); }
 .uc-art::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(205deg, color-mix(in srgb, var(--rc) 34%, transparent), transparent 40%); }
 .uc-art::after { content: ""; position: absolute; inset: auto 0 0 0; height: 48%; z-index: 1; pointer-events: none; background: linear-gradient(to top, #0b1029 8%, color-mix(in srgb, #0b1029 62%, transparent) 46%, transparent); }
-.uc-emblem { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding-bottom: 8cqw; }
-.uc-emblem svg { width: 34cqw; height: 34cqw; }
 .uc-ovr {
   position: absolute; top: 3.6cqw; left: 3.6cqw; z-index: 3; min-width: 20cqw; text-align: center; line-height: 0.9;
   padding: 2.4cqw 2cqw 2.2cqw; border-radius: 3.8cqw;
@@ -484,8 +482,6 @@ button:disabled { cursor: not-allowed; }
 .uc.mini .uc-ovr b { font-size: 23cqw; }
 .uc.mini .uc-ovr i { font-size: 9.6cqw; }
 .uc.mini .uc-ovr u { display: none; }
-.uc.mini .uc-emblem { padding-bottom: 14cqw; }
-.uc.mini .uc-emblem svg { width: 40cqw; height: 40cqw; }
 .uc-owner { position: absolute; left: 50%; bottom: -2.5cqw; transform: translateX(-50%); z-index: 3; white-space: nowrap; font-size: 3.6cqw; font-weight: 800; padding: 0.8cqw 3cqw; border-radius: 99px; color: #06101f; box-shadow: 0 1cqw 3cqw -1cqw #000; }
 .uc-backin { height: 100%; border-radius: 5.2cqw; display: grid; place-items: center; overflow: hidden; position: relative; background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--accent) 45%, #243067), #0a0e1e 72%), #0a0e1e; }
 .uc-backin::before { content: ""; position: absolute; inset: 6cqw; border: 0.6cqw solid rgba(255, 210, 87, 0.55); border-radius: 3cqw; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 3cqw, transparent 3cqw 6cqw); }

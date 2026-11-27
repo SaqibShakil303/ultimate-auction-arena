@@ -3,7 +3,7 @@ import type { Card } from '../../shared/types';
 import { STAT_KEYS } from '../../shared/types';
 import { artSource } from '../../shared/catalog';
 import { compactINR, hashStr } from '../../shared/util';
-import { HeroArt } from './heroArt';
+import { ComicHeroArt } from './comicHeroArt';
 import { cx } from './ui';
 
 export function statKeys(card: Card): readonly string[] {
@@ -18,7 +18,7 @@ const initials = (name: string) => name.split(/[\s-]+/).filter(Boolean).map((w) 
 function GeneratedArt({ card }: { card: Card }) {
   const uidRaw = useId();
   const id = uidRaw.replace(/[^a-zA-Z0-9]/g, '');
-  if (card.kind === 'hero') return <HeroArt card={card} />;
+  if (card.kind === 'hero') return <ComicHeroArt card={card} />;
   const h1 = hashStr(card.nation) % 360;
   const h2 = (hashStr(card.club) + 40) % 360;
   const num = (hashStr(card.name) % 30) + 1;

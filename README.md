@@ -32,7 +32,6 @@ For development, `npm.cmd run dev` starts Vite on 5173 and the backend on 8787. 
 | `npm.cmd run data:fc27` | Re-read official FC 27 ratings from EA's ratings page into `shared/data/fc27.ts` |
 | `npm.cmd run data:icons` | Re-read every men's FC 27 Base Icon from FUT.GG into `shared/data/fc27Icons.ts` |
 | `npm.cmd run data:portraits` | Re-match licensed player photos and credits (`public/portraits`, `shared/data/portraits.ts`) |
-| `npm.cmd run data:hero-portraits` | Re-fetch licensed actor photos for hero cards (`public/hero-portraits`, `shared/data/heroPortraits.ts`) |
 
 Browser tests use installed Chrome on Windows. Set `PLAYWRIGHT_CHROME` to another Chromium executable, or install Playwright Chromium using `npx.cmd playwright install chromium`. Set `ARENA_URL` to test another running URL instead of the auto-started local bundle (the restart and split-hosting specs always start their own servers). No standalone lint task is configured.
 
@@ -88,7 +87,9 @@ Credits appear in each card's detail view and in **Photo credits & data sources*
 
 ### Hero art
 
-**No character artwork is used.** No freely licensed artwork of Marvel characters exists, so **60 of the 64 Marvel-inspired heroes show a freely licensed photo of the actor who plays (or voices) them on film** — e.g. Thor → Chris Hemsworth, Thanos → Josh Brolin. `npm.cmd run data:hero-portraits` (`scripts/fetch-hero-portraits.ts`) takes a hand-checked hero → actor list, matches each actor on Wikidata, accepts only CC BY / BY-SA / CC0 / public-domain Commons photos, saves them to `public/hero-portraits/` and records author and licence in `shared/data/heroPortraits.ts`. Credits appear in each card's details and in **Photo credits & data sources**. The other heroes (no free photo, or no film actor such as Dormammu) and the invented **Original Heroes** keep original emblem art: a distinct symbol for each hero's powers on a class-coloured energy backdrop (`src/components/heroArt.tsx`). For a commercial release, license the characters or use the **Original Heroes** pack.
+**Every hero card is an original graphic-novel illustration, drawn in code** (`src/components/comicHeroArt.tsx`). Official comic, studio and film artwork is copyrighted and has no free licence, so none is downloaded, traced or copied, and no photos of actors or anyone else are used.
+
+Each card is a small comic-book cover: a night skyline under a volumetric light, the hero as a finely inked bust with realistic proportions, key light from the upper left, a coloured rim light in the hero's power colour, cross-hatched shadows and glowing power effects. The 64 Marvel-inspired heroes each have a hand-specified look (costume colours, headgear, hair, emblem, prop and power), so Thor carries a hammer under lightning, Captain America a star shield and Doctor Strange a glowing rune circle. The 40 invented **Original Heroes** get looks generated from their class and wear their own emblem. For a commercial release, license the characters or use the **Original Heroes** pack.
 
 Two original generated arena backgrounds are included. See the [image audit](docs/card-image-audit.csv) and [asset manifest](docs/asset-manifest.json).
 

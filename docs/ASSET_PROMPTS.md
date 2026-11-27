@@ -16,4 +16,4 @@ An original futuristic command center with a holographic collectible-card portal
 - Asset: `public/assets/arena-heroes.jpg` — 195,396 bytes.
 - Original: `exec-5a77b25f-39ac-4614-8d02-2e8487ef9e13.png`.
 
-Character fallbacks are deterministic SVG silhouettes/emblems in `src/components/GameCard.tsx`. Identity, nationality/club and hero class drive their colors and motifs. They are not represented as photographs or licensed character illustrations. Source metadata lives in `shared/imageManifest.ts`.
+Hero cards are original graphic-novel illustrations drawn in code by `src/components/comicHeroArt.tsx` (no downloaded, traced or studio artwork and no photos of people). Football fallbacks are deterministic SVG silhouettes in `src/components/GameCard.tsx`. Identity, nationality/club and hero class drive their colors and motifs. They are not represented as photographs or licensed character illustrations. Source metadata lives in `shared/imageManifest.ts`.

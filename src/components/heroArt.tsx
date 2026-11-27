@@ -1,11 +1,7 @@
-// Original emblem artwork for hero cards.
-//
-// There is no freely licensed artwork of Marvel characters, and this project does not copy
-// studio images. Each hero therefore gets an ORIGINAL emblem: a generic symbol that hints at the
-// character's powers (a hammer, a shield, a moon…) on an energy-core backdrop coloured by class.
-// These are placeholders by design — they are not likenesses of any copyrighted character.
+// Hero emblems: one generic symbol per hero (a hammer, a shield, a moon…). The invented Original
+// Heroes wear theirs on the chest of their illustration (see comicHeroArt.tsx). These are generic
+// icons, not likenesses of any copyrighted character.
 
-import { useId } from 'react';
 import {
   Anchor, Atom, Axe, Biohazard, Binoculars, Bird, Bomb, BookOpen, Bot, BicepsFlexed, Brain, Bug, Castle, Cat, CircleDot,
   CloudLightning, Cog, Compass, Cpu, Crosshair, Crown, Diamond, Dna, Drama, Droplet, Eye, EyeOff, Feather, Fingerprint,
@@ -51,43 +47,4 @@ export function heroIcon(card: HeroCard): LucideIcon {
 export function heroHues(card: HeroCard): [number, number] {
   const h = (CLASS_HUE[card.cls] + (hashStr(card.name) % 44) - 22 + 360) % 360;
   return [h, (h + 38 + (hashStr(card.id) % 30)) % 360];
-}
-
-export function HeroArt({ card }: { card: HeroCard }) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const [h1, h2] = heroHues(card);
-  const Icon = heroIcon(card);
-  const villain = card.tags.includes('villain');
-  const spin = (hashStr(card.name) % 360);
-  return (
-    <>
-      <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <radialGradient id={`bg${id}`} cx="50%" cy="46%" r="70%">
-            <stop offset="0" stopColor={`hsl(${h1} 95% 62%)`} stopOpacity="0.95" />
-            <stop offset="0.42" stopColor={`hsl(${h2} 85% 42%)`} stopOpacity="0.8" />
-            <stop offset="1" stopColor={villain ? '#16040f' : '#070a1c'} />
-          </radialGradient>
-          <radialGradient id={`core${id}`} cx="50%" cy="50%" r="50%">
-            <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
-            <stop offset="0.55" stopColor={`hsl(${h1} 100% 78%)`} stopOpacity="0.5" />
-            <stop offset="1" stopColor={`hsl(${h1} 100% 60%)`} stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="200" height="200" fill={`url(#bg${id})`} />
-        <g transform={`rotate(${spin} 100 96)`} opacity="0.55">
-          {Array.from({ length: 12 }, (_, i) => (
-            <path key={i} d="M100 96 L92 -40 L108 -40 Z" transform={`rotate(${i * 30} 100 96)`} fill="#fff" opacity={i % 2 ? 0.07 : 0.14} />
-          ))}
-        </g>
-        <circle cx="100" cy="96" r="62" fill="none" stroke={`hsl(${h1} 100% 80%)`} strokeOpacity="0.5" strokeWidth="1.2" strokeDasharray="3 7" />
-        <circle cx="100" cy="96" r="50" fill="#060918" fillOpacity="0.5" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.6" />
-        <circle cx="100" cy="96" r="48" fill={`url(#core${id})`} opacity="0.45" />
-        <path d="M100 30l57 33v66l-57 33-57-33V63z" fill="none" stroke={`hsl(${h2} 100% 78%)`} strokeOpacity="0.35" strokeWidth="1.4" />
-      </svg>
-      <span className="uc-emblem" style={{ color: '#fff', filter: `drop-shadow(0 0 6px hsl(${h1} 100% 70%)) drop-shadow(0 2px 4px rgba(0,0,0,.6))` }}>
-        <Icon strokeWidth={1.7} aria-hidden="true" />
-      </span>
-    </>
-  );
 }
