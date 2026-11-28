@@ -86,6 +86,22 @@ export const PHOTOS: Record<string, [string, string?]> = {
   "Mysterio": ["New York Comic Con 2013 - Mysterio (10275729573).jpg"],
   "Juggernaut": ["C2E2 2013 - Juggernaut (8687961471).jpg"],
   "Mystique": ["Comic Con Experience - 2014 - Cosplay Mystique (4).jpg"],
+  "Red Guardian": ["Red guardian.jpg"],
+  "U.S. Agent": ["WonderCon 2015 - US Agent (16427144784).jpg"],
+  "Kate Bishop": ["DragonCon 2011 - Marvel Photoshoot Kate Bishop Cosplayer.jpg"],
+  "America Chavez": ["Ms. America (13634947554).jpg"],
+  "Agatha Harkness": ["Agatha Harkness Cosplay 01.jpg"],
+  "Monica Rambeau": ["SDCC 2012 - Pulsar (7573121162) (cropped).jpg"],
+  "Red Hulk": ["NYCC 2014 - Red Hulk (15324589919).jpg"],
+  "Mighty Thor": ["C2E2 2015 Contest - Thor (16705187554).jpg"],
+  "Namor": ["NYCC 2016 - Namor (30165311621).jpg"],
+  "Galactus": ["Galactus (9363557704).jpg"],
+  "Gambit": ["Comic-Con Dallas 2014 - Gambit Cosplayer.jpg"],
+  "Beast": ["Beast cosplayer.jpg"],
+  "Punisher": ["Dragon Con 2013 - Punishers (9694727051).jpg"],
+  "Kingpin": ["Kingping 2.jpg"],
+  "Elektra": ["Dragon Con 2013 - Elektra (9695481190).jpg"],
+  "Taskmaster": ["TATE'S Not at Comic-Con! 7 26 14 (14784431274).jpg"],
 };
 
 async function commons(params: Record<string, string>): Promise<any> {

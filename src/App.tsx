@@ -123,7 +123,7 @@ function Home({ onNew, onDemo, onJoin, resume, onResume, onDiscard, saved, onRej
 
         <Showcase />
       </main>
-      <footer className="mx-auto mt-5 max-w-5xl text-center text-[11px] leading-relaxed text-muted"><Sparkles size={11} className="mr-1 inline" />Fan-made party game. Football cards marked FC 27 use official EA SPORTS FC 27 base ratings (Gold players) and in-game FC 27 Icon values listed by FUT.GG; Prime legends and heroes use this game’s own clearly labelled custom values. Player photos are freely licensed from Wikimedia Commons; hero art is original. Not affiliated with any league, club, publisher or studio. <CreditsButton /></footer>
+      <footer className="mx-auto mt-5 max-w-5xl text-center text-[11px] leading-relaxed text-muted"><Sparkles size={11} className="mr-1 inline" />Fan-made party game. Football cards marked FC 27 use official EA SPORTS FC 27 base ratings (Gold players) and in-game FC 27 Icon values listed by FUT.GG; Prime legends and heroes use this game’s own clearly labelled custom values. Player photos are freely licensed from Wikimedia Commons; hero cards show freely licensed real-life costume photos (no film stills or studio artwork). Not affiliated with any league, club, publisher or studio. <CreditsButton /></footer>
     </div>
   );
 }

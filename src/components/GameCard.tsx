@@ -56,7 +56,8 @@ export function Portrait({ card }: { card: Card }) {
   const [loaded, setLoaded] = useState(false);
   if (artSource(card, failed) === 'image') {
     return <>
-      {!loaded && <GeneratedArt card={card} />}
+      {/* Hero photo cards never flash drawn art: a plain shimmer holds the space while the photo loads. */}
+      {!loaded && (card.kind === 'hero' ? <div className="uc-art-loading" aria-hidden="true" /> : <GeneratedArt card={card} />)}
       <img src={card.image} alt={`${card.name} portrait`} loading="lazy" decoding="async" sizes="(max-width: 640px) 44vw, (max-width: 1024px) 28vw, 300px" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} style={{ opacity: loaded ? 1 : 0, transition: 'opacity 220ms ease', objectPosition: card.imagePosition }} />
     </>;
   }

@@ -16,13 +16,14 @@ import { ComicHeroArt, comicLook, LOOKS } from '../src/components/comicHeroArt';
 const render = (...cards: typeof HEROES) => renderToStaticMarkup(createElement('div', null, ...cards.map((card) => createElement(ComicHeroArt, { card, key: card.id }))));
 
 describe('hero illustrations', () => {
-  it('has a hand-specified look for every Marvel-inspired hero and a generated one for every invented hero', () => {
+  it('gives every Marvel-inspired hero a costume photo or a hand-specified look, and every invented hero a generated one', () => {
     const marvel = HEROES.filter((h) => h.pack !== 'original');
     const invented = HEROES.filter((h) => h.pack === 'original');
-    expect(marvel.length).toBe(64);
-    expect(marvel.filter((h) => !LOOKS[h.name]).map((h) => h.name)).toEqual([]);
+    expect(marvel.length).toBeGreaterThanOrEqual(64);
+    expect(marvel.filter((h) => !LOOKS[h.name] && !HERO_PHOTOS[slug(h.name)]).map((h) => h.name)).toEqual([]);
     expect(invented.filter((h) => LOOKS[h.name]).map((h) => h.name)).toEqual([]);
-    expect(Object.keys(LOOKS).sort()).toEqual(marvel.map((h) => h.name).sort());
+    const names = new Set(marvel.map((h) => h.name));
+    expect(Object.keys(LOOKS).filter((n) => !names.has(n))).toEqual([]);
     const hex = /^#[0-9a-f]{6}$/i;
     for (const h of HEROES) {
       const look = comicLook(h);
@@ -38,7 +39,7 @@ describe('hero illustrations', () => {
     for (const h of HEROES) {
       const svg = render(h);
       expect(svg, h.name).toContain('class="comic-art"');
-      expect(svg, h.name).toContain(`data-look="${h.pack === 'original' ? 'generated' : 'roster'}"`);
+      expect(svg, h.name).toContain(`data-look="${LOOKS[h.name] ? 'roster' : 'generated'}"`);
       // (The SVG namespace attribute is the only URL allowed: it names the format, it loads nothing.)
       expect(svg.replace(/ xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, ''), h.name).not.toMatch(/<image|<img|https?:\/\/|\.jpe?g|\.png|\.webp|hero-portraits/);
       expect(svg.length, h.name).toBeGreaterThan(4000); // a full illustration, not an empty placeholder

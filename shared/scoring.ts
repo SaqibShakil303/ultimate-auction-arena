@@ -227,6 +227,7 @@ export const AFFINITIES: { tag: string; label: string; min: number }[] = [
   { tag: 'wakanda', label: 'Wakanda Forever', min: 2 },
   { tag: 'asgard', label: 'Sons & Daughters of Asgard', min: 2 },
   { tag: 'f4', label: 'First Family', min: 2 },
+  { tag: 'thunderbolts', label: 'New Avengers (Thunderbolts*)', min: 2 },
   { tag: 'mystic-arts', label: 'Masters of the Mystic Arts', min: 2 },
   { tag: 'street', label: 'Street-Level Defenders', min: 2 },
   { tag: 'spy', label: 'Covert Ops', min: 2 },

@@ -96,7 +96,7 @@ describe('avengers scoring', () => {
 
   it('lets a synergistic, diverse team beat a higher-rated one-dimensional team', () => {
     const smart = team(['Captain America', 'Iron Man', 'Doctor Strange', 'Invisible Woman', 'Storm']);
-    const brute = team(['Thanos', 'Dormammu', 'Hela', 'Ultron', 'Doctor Doom']);
+    const brute = team(['Thanos', 'Galactus', 'Hela', 'Ultron', 'Doctor Doom']);
     const a = scoreTeam(smart, hcfg, hCards);
     const b = scoreTeam(brute, hcfg, hCards);
     expect(b.avgOverall).toBeGreaterThan(a.avgOverall);
@@ -122,7 +122,7 @@ describe('avengers scoring', () => {
 
   it('runs a reproducible seeded exhibition battle', () => {
     const a = team(['Thor', 'Iron Man', 'Captain America', 'Doctor Strange', 'Black Widow']);
-    const b = team(['Hulk', 'Spider-Man', 'Vision', 'Wong', 'Mantis']);
+    const b = team(['Hulk', 'Spider-Man', 'Vision', 'Okoye', 'Mantis']);
     const one = simulateBattle(a, b, hCards, 42);
     expect(simulateBattle(a, b, hCards, 42)).toEqual(one);
     expect(one.rounds).toHaveLength(5);

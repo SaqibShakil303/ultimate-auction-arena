@@ -3,7 +3,7 @@
 // icons, not likenesses of any copyrighted character.
 
 import {
-  Anchor, Atom, Axe, Biohazard, Binoculars, Bird, Bomb, BookOpen, Bot, BicepsFlexed, Brain, Bug, Castle, Cat, CircleDot,
+  Anchor, Atom, Axe, Binoculars, Bird, Bomb, BookOpen, Bot, BicepsFlexed, Brain, Bug, Castle, Cat,
   CloudLightning, Cog, Compass, Cpu, Crosshair, Crown, Diamond, Dna, Drama, Droplet, Eye, EyeOff, Feather, Fingerprint,
   Flame, FlaskConical, Flower2, Gavel, Gem, Ghost, Glasses, Hammer, Hand, Headphones, HeartPulse, Hourglass, Infinity as InfinityIcon,
   Laugh, Leaf, Lightbulb, Magnet, Minimize2, Moon, Mountain, Music, Network, Orbit, PawPrint, Radar, Rocket, Satellite, Scale,
@@ -23,14 +23,14 @@ const ICONS: Record<string, LucideIcon> = {
   'Doctor Strange': Eye, 'Scarlet Witch': Sparkles, 'Spider-Man': Bug, 'Black Panther': Cat, 'Ant-Man': Minimize2, Wasp: Feather,
   Vision: Gem, 'Captain Marvel': Star, Loki: Drama, 'Winter Soldier': Snowflake, Falcon: Bird, 'War Machine': Rocket,
   'Star-Lord': Headphones, Gamora: Sword, Groot: TreePine, 'Rocket Raccoon': Bomb, Drax: Swords, Nebula: Orbit, Mantis: Leaf,
-  Shuri: FlaskConical, Okoye: ShieldHalf, Valkyrie: Axe, Wong: BookOpen, 'Nick Fury': Binoculars, Daredevil: Scale,
+  Shuri: FlaskConical, Okoye: ShieldHalf, Valkyrie: Axe, 'Nick Fury': Binoculars, Daredevil: Scale,
   Wolverine: PawPrint, Deadpool: Laugh, Storm: CloudLightning, 'Professor X': Brain, 'Jean Grey': Flame, Cyclops: Glasses,
-  'Shang-Chi': CircleDot, 'Moon Knight': Moon, 'She-Hulk': Gavel, 'Ms. Marvel': Hand, 'Silver Surfer': Waves, Quicksilver: Wind,
+  'Moon Knight': Moon, 'She-Hulk': Gavel, 'Ms. Marvel': Hand, 'Silver Surfer': Waves, Quicksilver: Wind,
   Nightcrawler: Ghost, 'Mister Fantastic': InfinityIcon, 'Invisible Woman': EyeOff, 'Human Torch': Sun, 'The Thing': Mountain,
   // villains expansion
-  Thanos: Diamond, Ultron: Bot, Hela: Crown, Killmonger: Cat, 'Green Goblin': Bomb, 'Doctor Octopus': Network, Venom: Droplet,
-  Magneto: Magnet, 'Doctor Doom': Castle, Kang: Hourglass, 'Red Skull': Skull, Mysterio: Glasses, Dormammu: Flame,
-  Juggernaut: Mountain, Mystique: Drama, Abomination: Biohazard,
+  Thanos: Diamond, Ultron: Bot, Hela: Crown, 'Green Goblin': Bomb, 'Doctor Octopus': Network, Venom: Droplet,
+  Magneto: Magnet, 'Doctor Doom': Castle, Kang: Hourglass, 'Red Skull': Skull, Mysterio: Glasses,
+  Juggernaut: Mountain, Mystique: Drama,
   // original heroes
   'Aegis Prime': ShieldPlus, 'Bastion Rook': Castle, Ironroot: Sprout, Magnaforge: Flame, Tidewall: Waves, 'Granite Vow': Mountain,
   Colossa: BicepsFlexed, Voltara: Zap, 'Ember Lynx': Cat, Riftblade: Sword, 'Sable Comet': Send, 'Kestrel Nine': Crosshair,

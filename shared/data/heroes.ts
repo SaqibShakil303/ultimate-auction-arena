@@ -1,6 +1,6 @@
 // Superhero card datasets.
 // All numbers are ILLUSTRATIVE GAME-BALANCE VALUES for this auction game, not official rankings.
-// "core" and "expansion" use Marvel-inspired character names with generated placeholder art only —
+// "core" and "expansion" use Marvel-inspired character names; their cards show freely licensed costume photos —
 // a commercial release must license them. The "original" pack is an IP-free roster of invented heroes.
 
 import type { HeroCard, HeroClass, Threat } from '../types';
@@ -25,7 +25,7 @@ const CORE: Row[] = [
   ['Vision', 'Controller', 90, [86, 84, 96, 90, 92, 80], 'Phasing Sentinel', 'Density Control', 'Solar Beam', 'Phases through the first attack', 'magic', 'ranged,flyer,avengers', 'A synthetic being powered by a gem in his forehead'],
   ['Captain Marvel', 'Damage', 94, [94, 96, 82, 92, 98, 78], 'Cosmic Vanguard', 'Photon Absorption', 'Binary Burst', 'Absorbs energy attacks', 'mind', 'ranged,flyer,avengers,cosmic', 'A fighter pilot infused with cosmic energy'],
   ['Loki', 'Controller', 88, [72, 80, 96, 78, 90, 50], 'Trickster', 'Illusion Casting', 'Dagger of Deceit', 'Decoys confuse attackers', 'brute', 'asgard', 'The god of mischief'],
-  ['Winter Soldier', 'Damage', 83, [82, 82, 80, 78, 70, 80], 'Covert Assassin', 'Cybernetic Arm', 'Ghost Protocol', 'First strike from the shadows', 'mind', 'ranged,avengers,spy', 'A brainwashed soldier with a metal arm'],
+  ['Winter Soldier', 'Damage', 83, [82, 82, 80, 78, 70, 80], 'Covert Assassin', 'Cybernetic Arm', 'Ghost Protocol', 'First strike from the shadows', 'mind', 'ranged,avengers,spy,thunderbolts', 'A brainwashed soldier with a metal arm'],
   ['Falcon', 'Tech', 80, [66, 90, 80, 70, 68, 92], 'Air Support', 'Wing Harness', 'Drone Dive', 'Scouts enemy positions', 'energy', 'flyer,ranged,avengers', 'A winged veteran with a drone sidekick'],
   ['War Machine', 'Tech', 84, [78, 82, 80, 88, 86, 84], 'Heavy Artillery', 'Arsenal Armor', 'Shoulder Cannon Barrage', 'Suppressive fire slows enemies', 'magic', 'ranged,flyer,avengers', 'A military pilot in a heavily armed suit'],
   ['Star-Lord', 'Controller', 81, [66, 82, 80, 70, 74, 90], 'Wildcard Captain', 'Element Blasters', 'Gravity Mine', 'Improvises a plan mid-battle', 'brute', 'leader,ranged,guardians,cosmic', 'A space outlaw who loves old mixtapes'],
@@ -38,7 +38,6 @@ const CORE: Row[] = [
   ['Shuri', 'Tech', 83, [58, 78, 98, 72, 80, 90], 'Inventor', 'Rare-Metal Innovation', 'Gauntlet Blast', 'Upgrades allied equipment', 'brute', 'ranged,wakanda,science', "A princess who is her nation's top inventor"],
   ['Okoye', 'Support', 79, [74, 82, 82, 80, 56, 94], 'Royal Guard', 'Elite Guard Discipline', 'Spear Whirlwind', "Guards the team's leader", 'energy', 'wakanda', 'General of an elite all-female royal guard'],
   ['Valkyrie', 'Damage', 85, [88, 84, 76, 86, 74, 84], 'Sky Rider', 'Warrior Training', 'Dragonfang Charge', 'Rallies when allies fall', 'magic', 'asgard,flyer', 'A legendary warrior who rides a winged horse'],
-  ['Wong', 'Mystic', 82, [60, 70, 90, 78, 86, 92], 'Arcane Librarian', 'Sling Ring Portals', 'Mystic Bindings', 'Opens escape portals for allies', 'speed', 'mystic-arts', 'Keeper of a sacred library of spells'],
   ['Nick Fury', 'Support', 78, [58, 66, 94, 64, 50, 98], 'Spymaster', 'Strategic Command', 'Orbital Strike Call', 'Always has a backup plan', 'energy', 'leader,avengers,spy', 'A one-eyed director who assembles heroes'],
   ['Daredevil', 'Damage', 81, [70, 86, 86, 74, 58, 76], 'Street Guardian', 'Radar Sense', 'Billy Club Combo', 'Cannot be blinded or surprised', 'energy', 'street', 'A blind lawyer who fights crime at night'],
   ['Wolverine', 'Damage', 89, [84, 82, 74, 90, 70, 70], 'Feral Brawler', 'Healing Factor', 'Berserker Barrage', 'Heals every round', 'mind', 'xmen', 'A mutant with unbreakable claws who heals from anything'],
@@ -47,7 +46,6 @@ const CORE: Row[] = [
   ['Professor X', 'Controller', 91, [30, 40, 100, 60, 98, 96], 'Telepath General', 'Global Telepathy', 'Psychic Shutdown', 'Coordinates allies mind-to-mind', 'brute', 'leader,xmen', "The world's most powerful telepath, who leads from a wheelchair"],
   ['Jean Grey', 'Mystic', 93, [56, 78, 90, 80, 100, 80], 'Cosmic Telekinetic', 'Telekinesis', 'Phoenix Flare', 'Rises stronger after a setback', 'mind', 'ranged,xmen,cosmic', 'A telepath bonded to a fiery cosmic force'],
   ['Cyclops', 'Damage', 84, [68, 74, 86, 72, 90, 94], 'Tactical Blaster', 'Optic Blast', 'Wide-Beam Sweep', 'Calls precise team formations', 'speed', 'leader,ranged,xmen', 'A team leader who must always wear a ruby visor'],
-  ['Shang-Chi', 'Damage', 85, [80, 90, 82, 82, 84, 84], 'Martial Master', 'Ten Rings Mastery', 'Dragon Scale Strike', 'Counters melee attackers', 'tech', 'avengers,mystic-arts', 'A kung-fu master who inherited ten mystical rings'],
   ['Moon Knight', 'Mystic', 83, [80, 80, 78, 80, 78, 56], 'Lunar Avenger', 'Moon-Blessed Strength', 'Crescent Dart Storm', 'Stronger at night', 'mind', 'street', 'A vigilante who serves an Egyptian moon god'],
   ['She-Hulk', 'Tank', 87, [94, 74, 90, 90, 76, 84], 'Brawling Advocate', 'Controlled Gamma Strength', 'Jade Slam', 'Keeps her intellect when transformed', 'magic', 'avengers,science', 'A lawyer who stays smart when she turns green'],
   ['Ms. Marvel', 'Support', 80, [72, 78, 80, 78, 80, 92], 'Morphing Protector', 'Embiggen', 'Hard-Light Fist', 'Shields nearby allies', 'tech', 'avengers,street', 'A teenage superfan who can stretch and "embiggen"'],
@@ -58,13 +56,24 @@ const CORE: Row[] = [
   ['Invisible Woman', 'Support', 88, [56, 72, 88, 96, 90, 96], 'Force-Field Guardian', 'Invisible Force Fields', 'Force Bubble Crush', 'Shields the entire team', 'mind', 'f4', 'She turns invisible and projects force fields'],
   ['Human Torch', 'Damage', 85, [66, 90, 70, 70, 92, 80], 'Flying Flame', 'Living Flame', 'Nova Burst', 'Burns brighter each round', 'tech', 'ranged,flyer,f4', 'A hothead who bursts into flame and flies'],
   ['The Thing', 'Tank', 86, [96, 56, 74, 96, 60, 86], 'Rock Wall', 'Rock-Hard Hide', 'Clobbering Blow', 'Shrugs off physical blows', 'energy', 'f4', 'A rocky orange powerhouse with a famous battle cry'],
+  // Newer screen-era heroes (Phase 4–6: Thunderbolts*, Brave New World, Hawkeye, The Marvels, Love and Thunder, Wakanda Forever, Doomsday…).
+  ['Red Guardian', 'Tank', 80, [90, 58, 62, 86, 64, 82], 'Super-Soldier Veteran', 'Super-Soldier Serum', 'Red Shield Charge', 'Loud pep talks lift the whole team', 'mind', 'thunderbolts', "A boastful super-soldier who was his country's answer to a star-spangled hero"],
+  ['U.S. Agent', 'Tank', 82, [86, 76, 70, 86, 62, 66], 'Shield Bearer', 'Enhanced Soldier', 'Shield Slam', 'Hits harder when underestimated', 'mind', 'thunderbolts,spy', 'A disgraced soldier who once carried a famous shield'],
+  ['Kate Bishop', 'Damage', 80, [60, 84, 82, 64, 72, 90], 'Trick Archer', 'Trick Arrows', 'Pym-Tip Volley', 'Sharper beside a veteran archer', 'brute', 'ranged,avengers,street', 'A young archer who learned from the best during the holidays'],
+  ['America Chavez', 'Controller', 86, [86, 88, 70, 80, 92, 76], 'Multiverse Hopper', 'Star Portals', 'Star-Burst Punch', 'Escapes any trap through a portal', 'magic', 'cosmic,flyer', 'A teenager who kicks star-shaped holes between universes'],
+  ['Monica Rambeau', 'Damage', 88, [70, 90, 82, 82, 94, 86], 'Energy Projector', 'Energy Absorption', 'Photon Blast', 'Sees the whole energy spectrum', 'mind', 'ranged,flyer,avengers,cosmic', 'A pilot’s daughter who gained light powers passing through a hex'],
+  ['Mighty Thor', 'Damage', 91, [90, 86, 86, 86, 94, 84], 'Thunder Goddess', 'Reforged Hammer', 'Shattered Storm', 'Fights hardest when the odds are worst', 'mind', 'ranged,flyer,asgard,avengers,science', 'A scientist who lifted a shattered hammer'],
+  ['Namor', 'Tank', 91, [96, 86, 80, 92, 86, 52], 'Undersea King', 'Amphibious Might', 'Tidal Strike', 'Stronger near water', 'tech', 'leader,flyer', 'An ancient undersea king with winged ankles'],
+  ['Gambit', 'Damage', 85, [70, 86, 82, 72, 88, 74], 'Card Sharp', 'Kinetic Charge', 'Royal Flush', 'Turns any object into a bomb', 'mind', 'ranged,xmen,street', 'A smooth-talking thief who charges playing cards with explosive energy'],
+  ['Beast', 'Support', 84, [86, 82, 96, 80, 62, 90], 'Genius Brawler', 'Feral Intellect', 'Acrobatic Pounce', 'Patches up allies between fights', 'mind', 'xmen,science', 'A blue, furry genius who quotes poetry mid-fight'],
+  ['Punisher', 'Damage', 82, [76, 72, 80, 78, 76, 40], 'Vigilante', 'One-Man Arsenal', 'Skull Barrage', 'Never stops hunting a target', 'magic', 'ranged,street', 'A vigilante with a white skull on his vest'],
+  ['Elektra', 'Damage', 82, [70, 92, 80, 70, 66, 60], 'Ninja Assassin', 'Sai Mastery', 'Twin Sai Strike', 'First strike from the shadows', 'energy', 'street,spy', 'A ninja assassin in red who fights with twin sai'],
 ];
 
 const EXPANSION: Row[] = [
   ['Thanos', 'Tank', 97, [99, 78, 96, 98, 98, 40], 'Mad Titan', 'Titan Physiology', 'Gauntlet Snap', 'Grows more dangerous late in a fight', 'speed', 'cosmic,ranged,villain', 'A purple titan obsessed with balance'],
   ['Ultron', 'Tech', 92, [88, 84, 100, 92, 90, 36], 'Machine Overlord', 'Self-Replication', 'Encephalo-Ray', 'Uploads himself to a new body', 'magic', 'ranged,flyer,villain', 'A rogue AI who wants to replace humanity'],
   ['Hela', 'Mystic', 94, [92, 84, 84, 90, 98, 40], 'Death Goddess', 'Blade Summoning', 'Blade Rain', 'Draws power from her homeland', 'energy', 'ranged,asgard,villain', 'The goddess of death and first-born of a royal house'],
-  ['Killmonger', 'Damage', 85, [84, 86, 88, 84, 70, 50], 'Usurper', 'Black-Ops Training', 'Golden Jaguar Strike', 'Studies and copies enemy tactics', 'magic', 'wakanda,villain', 'An exiled prince who challenges for the throne'],
   ['Green Goblin', 'Tech', 84, [80, 84, 92, 74, 78, 34], 'Glider Menace', 'Goblin Formula', 'Pumpkin Bomb Run', 'Madness makes him unpredictable', 'mind', 'ranged,flyer,street,villain', 'A cackling industrialist on a glider'],
   ['Doctor Octopus', 'Tech', 84, [82, 70, 96, 82, 72, 40], 'Multi-Arm Mastermind', 'Mechanical Tentacles', 'Four-Arm Crush', 'Fights four enemies at once', 'energy', 'street,science,villain', 'A scientist fused to four mechanical arms'],
   ['Venom', 'Tank', 87, [92, 82, 70, 90, 74, 44], 'Symbiote Brute', 'Symbiote Bonding', 'Tendril Lash', 'Immune to danger-sense', 'energy', 'street,villain', 'An alien symbiote bonded to a human host'],
@@ -73,10 +82,13 @@ const EXPANSION: Row[] = [
   ['Kang', 'Controller', 93, [76, 80, 100, 90, 94, 40], 'Time Conqueror', 'Temporal Technology', 'Timeline Erasure', 'Rewinds one mistake per battle', 'magic', 'leader,ranged,cosmic,villain', 'A conqueror who wages war across timelines'],
   ['Red Skull', 'Controller', 80, [70, 68, 92, 70, 66, 60], 'Shadow Commander', 'Master Strategist', 'Dust of Death', 'Commands endless reinforcements', 'brute', 'leader,spy,villain', 'A crimson-faced wartime mastermind'],
   ['Mysterio', 'Controller', 79, [56, 66, 92, 60, 76, 40], 'Illusionist', 'Holographic Illusions', 'Hall of Mirrors', 'Enemies strike at phantoms', 'brute', 'street,villain', 'A special-effects wizard in a fishbowl helmet'],
-  ['Dormammu', 'Mystic', 96, [94, 70, 90, 94, 100, 20], 'Dark Dimension Lord', 'Dark Dimension Energy', 'Eternal Flames', 'Timeless inside his own realm', 'mind', 'ranged,cosmic,mystic-arts,villain', 'A flaming ruler of a timeless dark dimension'],
   ['Juggernaut', 'Tank', 88, [98, 58, 56, 98, 70, 40], 'Unstoppable Force', 'Unstoppable Momentum', 'Crimson Charge', 'Cannot be halted once moving', 'mind', 'xmen,villain', 'A helmeted giant nobody can stop once he starts running'],
   ['Mystique', 'Support', 80, [62, 84, 90, 66, 62, 70], 'Shapeshifting Spy', 'Perfect Shapeshifting', 'Identity Ambush', "Copies an enemy's appearance", 'energy', 'xmen,spy,villain', 'A blue shapeshifter who can impersonate anyone'],
-  ['Abomination', 'Tank', 86, [97, 62, 70, 94, 72, 36], 'Gamma Monster', 'Gamma Mutation', 'Spine Crusher', 'Never tires in long fights', 'mind', 'science,villain', 'A soldier mutated into a spined gamma monster'],
+  ['Red Hulk', 'Tank', 93, [99, 70, 78, 96, 90, 40], 'Gamma Inferno', 'Gamma Overheat', 'Red Rage Smash', 'Burns hotter the angrier he gets', 'mind', 'science,leader,villain', 'A general turned president who turns red with rage'],
+  ['Galactus', 'Controller', 99, [99, 60, 96, 99, 100, 10], 'Devourer of Worlds', 'Power Cosmic', 'World Hunger', 'Too vast to stop once he feeds', 'mind', 'cosmic,ranged,villain', 'A giant in a horned helmet who eats planets'],
+  ['Agatha Harkness', 'Mystic', 90, [52, 66, 94, 78, 96, 50], 'Coven Witch', 'Dark Magic', 'Power Drain', 'Steals power from rival casters', 'tech', 'ranged,mystic-arts,villain', 'A centuries-old witch who was behind it all along'],
+  ['Kingpin', 'Tank', 84, [92, 52, 92, 88, 60, 64], 'Crime Lord', 'Iron Grip', 'Crushing Embrace', 'Controls the city from the shadows', 'speed', 'leader,street,villain', 'A towering crime boss in a white suit who became mayor'],
+  ['Taskmaster', 'Damage', 81, [74, 84, 86, 76, 64, 58], 'Combat Mimic', 'Photographic Reflexes', 'Copycat Strike', 'Learns every move it sees', 'mind', 'spy,villain', 'A masked fighter who copies any move after seeing it once'],
 ];
 
 // Fully original heroes — invented for this game, safe to ship without any third-party IP.

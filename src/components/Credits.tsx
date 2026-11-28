@@ -37,7 +37,7 @@ export function CreditsButton({ className }: { className?: string }) {
           </p>
           <p className="text-slate-300">
             <b>Photos.</b> {Object.keys(PORTRAITS).length} player photos come from Wikimedia Commons under free licences, matched to each player through Wikidata
-            (retrieved {PORTRAITS_RETRIEVED}). Photos are cropped to fit the cards. Players without a free photo use generated artwork. {Object.keys(HERO_PHOTOS).length} hero cards show a real-life photo of a fan in that hero's costume at a comic convention, freely licensed on Wikimedia Commons (retrieved {HERO_PHOTOS_RETRIEVED}); no film stills or comic artwork are used. Other heroes and the invented Original Heroes use original illustrations drawn for this game.
+            (retrieved {PORTRAITS_RETRIEVED}). Photos are cropped to fit the cards. Players without a free photo use generated artwork. {Object.keys(HERO_PHOTOS).length} hero cards show a real-life photo of a fan in that hero's costume at a comic convention, freely licensed on Wikimedia Commons (retrieved {HERO_PHOTOS_RETRIEVED}); no film stills or comic artwork are used. Only the invented Original Heroes, which have no real-world look, use original illustrations drawn for this game.
           </p>
           <div className="relative">
             <Search size={15} className="absolute left-3 top-3.5 text-muted" />
