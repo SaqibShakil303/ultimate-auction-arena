@@ -38,8 +38,10 @@ describe('central image manifest', () => {
     // Every credited file exists, and no photo ships without a credit.
     const credited = new Set(Object.values(PORTRAITS).map((p) => p.file));
     for (const f of fs.readdirSync('public/portraits')) expect(credited.has(f)).toBe(true);
-    // Heroes never use photos or downloaded artwork: every hero card is an original illustration drawn in code.
-    expect(auditCardImages(getCatalog('avengers'))).toMatchObject({ imported: 0, verified: 0 });
+    // Hero photos are credited costume (cosplay) photos; nothing is imported without a licence record.
+    const heroAudit = auditCardImages(getCatalog('avengers'));
+    expect(heroAudit.missingAttribution).toBe(0);
+    expect(heroAudit.imported).toBe(heroAudit.verified); // every hero photo is a credited, bundled file
   });
 
   it('reports zero portrait coverage in the raw built-in tables (photos are attached by the catalog)', () => {

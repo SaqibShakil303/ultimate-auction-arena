@@ -89,17 +89,21 @@ test('card detail credits the photographer and links the official EA rating', as
   }
 });
 
-test('heroes auction: original graphic-novel illustration, cinematic theme', async ({ page }, info) => {
+test('heroes auction: costume photo or illustration, cinematic theme', async ({ page }, info) => {
   await toAuction(page, 'heroes');
   await page.waitForTimeout(1200); // 30 s timer: plenty of time, and the console stays visible
   const stage = page.getByRole('region', { name: 'Card on auction' });
-  const art = stage.locator('svg.comic-art');
-  await expect(art).toBeVisible();
-  await expect(art).toHaveAttribute('data-look', /^(roster|generated)$/);
-  // The illustration really paints: its bounding box fills the card art area.
-  const box = await art.boundingBox();
-  expect(box && box.width > 60 && box.height > 60).toBe(true);
-  await expect(stage.locator('img')).toHaveCount(0); // heroes never use photos of anyone
+  const photo = stage.locator('.uc-art > img');
+  if (await photo.count()) {
+    // A credited cosplay photo, shipped with the game, that really loaded.
+    await expect(photo).toHaveAttribute('src', /^\/hero-photos\/[a-z0-9-]+\.(jpg|png)$/);
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 100)).toBe(true);
+  } else {
+    const art = stage.locator('svg.comic-art');
+    await expect(art).toBeVisible();
+    const box = await art.boundingBox();
+    expect(box && box.width > 60 && box.height > 60).toBe(true);
+  }
   await noOverflow(page);
   await shot(page, 'heroes-auction', info.project.name);
 });

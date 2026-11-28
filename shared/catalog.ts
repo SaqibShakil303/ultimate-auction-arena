@@ -10,6 +10,7 @@ import { FC27_RETRIEVED, FC27_ROWS, type Fc27Row } from './data/fc27';
 import { FC27_ICONS, FC27_ICONS_RETRIEVED, type Fc27IconRow } from './data/fc27Icons';
 import { PORTRAITS, PORTRAITS_RETRIEVED } from './data/portraits';
 import { HEROES } from './data/heroes';
+import { HERO_PHOTOS, HERO_PHOTOS_RETRIEVED } from './data/heroPhotos';
 import { clamp, footballRarity, GOLD_MIN, rarityOf, slug } from './util';
 
 export const PACKS: Record<Mode, { id: string; label: string; note: string }[]> = {
@@ -96,8 +97,29 @@ export function withPortrait<T extends FootballCard>(card: T): T {
 let fc27Cache: RatedFootballCard[] | null = null;
 let primeCache: RatedFootballCard[] | null = null;
 
+/**
+ * Marvel-inspired heroes show a real-life photo of a fan in that hero's costume, freely licensed on
+ * Wikimedia Commons (see scripts/fetch-hero-photos.ts) — never film stills or comic artwork. The
+ * invented Original Heroes, and heroes without a suitable free photo, keep their illustrated art.
+ */
+export function withHeroPhoto(card: HeroCard): HeroCard {
+  const p = card.pack === 'original' ? undefined : HERO_PHOTOS[slug(card.name)];
+  if (!p || card.image) return card;
+  return {
+    ...card,
+    image: `/hero-photos/${p.file}`,
+    imagePosition: p.position,
+    imageMeta: {
+      source: 'Wikimedia Commons', sourceUrl: p.page, license: p.license,
+      attribution: p.artist, verifiedAt: HERO_PHOTOS_RETRIEVED, verified: true,
+    },
+  };
+}
+
+let heroCache: HeroCard[] | null = null;
+
 export function getCatalog(mode: Mode): Card[] {
-  if (mode !== 'football') return HEROES;
+  if (mode !== 'football') return (heroCache ??= HEROES.map(withHeroPhoto));
   // The classic built-in table explicitly contains custom game-balance values. Materialise
   // honest Prime-mode provenance without mutating that table or implying official EA data.
   primeCache ??= FOOTBALLERS.map((card): RatedFootballCard => withPortrait({

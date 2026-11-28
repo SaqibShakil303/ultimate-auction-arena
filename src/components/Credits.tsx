@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Camera, ExternalLink, Search } from 'lucide-react';
 import { PORTRAITS, PORTRAITS_RETRIEVED } from '../../shared/data/portraits';
+import { HERO_PHOTOS, HERO_PHOTOS_RETRIEVED } from '../../shared/data/heroPhotos';
 import { FC27_RETRIEVED, FC27_SOURCE } from '../../shared/data/fc27';
 import { FC27_ICONS, FC27_ICONS_RETRIEVED, FC27_ICONS_SOURCE } from '../../shared/data/fc27Icons';
 import { getCatalog } from '../../shared/catalog';
@@ -15,7 +16,9 @@ export function CreditsButton({ className }: { className?: string }) {
   const rows = useMemo(() => {
     const names = new Map<string, string>();
     for (const c of getCatalog('football')) names.set(slug(c.name), c.name);
-    return Object.entries(PORTRAITS).map(([key, p]) => ({ name: names.get(key) ?? key, ...p })).sort((a, b) => a.name.localeCompare(b.name));
+    const players = Object.entries(PORTRAITS).map(([key, p]) => ({ name: names.get(key) ?? key, dir: 'portraits', ...p }));
+    const heroes = Object.values(HERO_PHOTOS).map((p) => ({ name: `${p.hero} (cosplay)`, dir: 'hero-photos', ...p }));
+    return [...players, ...heroes].sort((a, b) => a.name.localeCompare(b.name));
   }, []);
   const shown = rows.filter((r) => `${r.name} ${r.artist}`.toLowerCase().includes(q.toLowerCase()));
   return (
@@ -33,8 +36,8 @@ export function CreditsButton({ className }: { className?: string }) {
             The optional Prime Legends mode uses this game’s own custom ratings and says “Custom” on every card. Hero powers are custom game values.
           </p>
           <p className="text-slate-300">
-            <b>Photos.</b> {rows.length} player photos come from Wikimedia Commons under free licences, matched to each player through Wikidata
-            (retrieved {PORTRAITS_RETRIEVED}). Photos are cropped to fit the cards. Players without a free photo use generated artwork. Every hero card is an original graphic-novel illustration drawn for this game in code — no studio, publisher or film artwork is used, and no real person is shown.
+            <b>Photos.</b> {Object.keys(PORTRAITS).length} player photos come from Wikimedia Commons under free licences, matched to each player through Wikidata
+            (retrieved {PORTRAITS_RETRIEVED}). Photos are cropped to fit the cards. Players without a free photo use generated artwork. {Object.keys(HERO_PHOTOS).length} hero cards show a real-life photo of a fan in that hero's costume at a comic convention, freely licensed on Wikimedia Commons (retrieved {HERO_PHOTOS_RETRIEVED}); no film stills or comic artwork are used. Other heroes and the invented Original Heroes use original illustrations drawn for this game.
           </p>
           <div className="relative">
             <Search size={15} className="absolute left-3 top-3.5 text-muted" />
@@ -42,8 +45,8 @@ export function CreditsButton({ className }: { className?: string }) {
           </div>
           <ul className="grid max-h-[46vh] gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
             {shown.map((r) => (
-              <li key={r.file} className="flex items-center gap-3 rounded-xl bg-white/[0.04] p-2">
-                <img src={`/portraits/${r.file}`} alt="" loading="lazy" className="h-12 w-10 flex-none rounded-lg object-cover object-top" />
+              <li key={`${r.dir}/${r.file}`} className="flex items-center gap-3 rounded-xl bg-white/[0.04] p-2">
+                <img src={`/${r.dir}/${r.file}`} alt="" loading="lazy" className="h-12 w-10 flex-none rounded-lg object-cover object-top" />
                 <div className="min-w-0 text-xs">
                   <div className="truncate font-semibold text-white">{r.name}</div>
                   <div className="truncate text-muted">Photo: {r.artist}</div>

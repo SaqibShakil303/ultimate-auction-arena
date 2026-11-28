@@ -30,6 +30,7 @@ interface CardCommon {
   clues: string[]; // three progressive Mystery Auction clues
   pack: string;
   image?: string; // optional custom artwork URL; generated art is used when absent or broken
+  imagePosition?: string; // CSS object-position that keeps the subject of a photo in frame
   imageMeta?: {
     source: string; sourceUrl: string | null; license: string; attribution: string;
     verifiedAt: string | null; verified: boolean;

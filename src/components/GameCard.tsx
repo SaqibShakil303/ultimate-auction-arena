@@ -57,7 +57,7 @@ export function Portrait({ card }: { card: Card }) {
   if (artSource(card, failed) === 'image') {
     return <>
       {!loaded && <GeneratedArt card={card} />}
-      <img src={card.image} alt={`${card.name} portrait`} loading="lazy" decoding="async" sizes="(max-width: 640px) 44vw, (max-width: 1024px) 28vw, 300px" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} style={{ opacity: loaded ? 1 : 0, transition: 'opacity 220ms ease' }} />
+      <img src={card.image} alt={`${card.name} portrait`} loading="lazy" decoding="async" sizes="(max-width: 640px) 44vw, (max-width: 1024px) 28vw, 300px" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} style={{ opacity: loaded ? 1 : 0, transition: 'opacity 220ms ease', objectPosition: card.imagePosition }} />
     </>;
   }
   return <GeneratedArt card={card} />;

@@ -1,12 +1,15 @@
-// Hero card illustrations: every hero gets an original graphic-novel illustration drawn in code —
-// never a photo, a downloaded image or an external file.
+// Hero card art: Marvel-inspired heroes show a credited real-life costume (cosplay) photo from
+// Wikimedia Commons; the drawn illustration is the fallback and the art of every invented hero.
 
 import React, { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { HEROES } from '../shared/data/heroes';
 import { getCatalog } from '../shared/catalog';
-import { auditCardImages } from '../shared/imageManifest';
+import fs from 'node:fs';
+import { auditCardImages, cardImageRecord } from '../shared/imageManifest';
+import { HERO_PHOTOS } from '../shared/data/heroPhotos';
+import { slug } from '../shared/util';
 import { ComicHeroArt, comicLook, LOOKS } from '../src/components/comicHeroArt';
 
 (globalThis as { React?: typeof React }).React = React;
@@ -51,9 +54,24 @@ describe('hero illustrations', () => {
     for (const ref of [...svg.matchAll(/(?:url\(#|href="#)([^)"]+)/g)].map((m) => m[1])) expect(ids, ref).toContain(ref);
   });
 
-  it('keeps hero cards free of bundled or imported images', () => {
+  it('shows a credited, freely licensed costume photo on Marvel-inspired hero cards only', () => {
     const heroes = getCatalog('avengers');
-    expect(heroes.every((c) => c.image === undefined)).toBe(true);
-    expect(auditCardImages(heroes)).toMatchObject({ imported: 0, verified: 0, fallback: heroes.length });
+    const photos = Object.values(HERO_PHOTOS);
+    expect(photos.length).toBeGreaterThanOrEqual(55);
+    for (const c of heroes) {
+      const p = HERO_PHOTOS[slug(c.name)];
+      if (c.pack === 'original') { expect(c.image, c.name).toBeUndefined(); continue; }
+      if (!p) { expect(c.image, c.name).toBeUndefined(); continue; }
+      expect(c.image).toBe(`/hero-photos/${p.file}`);
+      const rec = cardImageRecord(c);
+      expect(rec, c.name).toMatchObject({ kind: 'bundled-licensed', verified: true, source: 'Wikimedia Commons' });
+      expect(p.license).toMatch(/^(CC0|CC BY|Public domain)/i);
+      expect(p.artist.length, c.name).toBeGreaterThan(1);
+      expect(p.page).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(fs.statSync(`public/hero-photos/${p.file}`).size, c.name).toBeGreaterThan(5000);
+    }
+    // Every shipped photo is credited, and nothing else is shipped.
+    expect(fs.readdirSync('public/hero-photos').sort()).toEqual(photos.map((p) => p.file).sort());
+    expect(auditCardImages(heroes)).toMatchObject({ verified: photos.length, missingAttribution: 0, fallback: heroes.length - photos.length });
   });
 });
